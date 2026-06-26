@@ -1,0 +1,19 @@
+Bước 1: IDLE (Chờ lệnh)
+Trạng thái: Tắt toàn bộ motor.
+Điều kiện chuyển: Người lái Bấm nút A + Cảm biến báo Có bóng (< 6cm)
+
+Bước 2: SPIN_UP (Lấy đà)
+Trạng thái: Bật bánh bắn nhỏ (trên cùng) 100% công suất. Bánh đùn dưới đứng im.
+Điều kiện chuyển: Đợi bánh bắn đạt đỉnh tốc độ trong 0.15 giây
+
+Bước 3: FEEDING (Đùn bóng)
+Trạng thái: Giữ bánh bắn trên quay, bật tiếp 2 bánh đùn to dưới (80% công suất) để đẩy quả bóng số 1 lên.
+Điều kiện chuyển: Ngay khi quả bóng số 1 lọt vào bánh bắn làm cảm biến Hết thấy bóng (> 6cm)
+
+Bước 4: ANTI_INERTIA_BRAKE (Phanh )
+Trạng thái: Giữ bánh trên quay để tiễn bóng 1 ra ngoài. Ép bánh đùn dưới quay ngược chiều (-30%).
+Điều kiện chuyển: Chạy xung điện ngược đúng 0.04 giây để khựng chết quán tính, giữ quả bóng số 2 lại
+
+Bước 5: RESET_WAIT (Khóa an toàn)
+Trạng thái: Tắt sạch toàn bộ motor.
+Điều kiện chuyển: Người lái Buông tay khỏi nút A hoàn toàn -> Quay lại Bước 1 (Sẵn sàng cho quả tiếp theo).
